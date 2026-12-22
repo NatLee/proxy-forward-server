@@ -3,7 +3,7 @@
 # writes throwaway test material to /out:
 #   server/   CA + server cert/key and server.conf for the test OpenVPN server,
 #             plus authorized_keys for the test SSH user
-#   E2E_OVPN_FILE  the client .ovpn, written the way the README recommends
+#   E2E_OVPN_FILE  the client .ovpn, written the way docs/setup.md recommends
 #   E2E_KEY_FILE   the SSH key pair the tunnel uses
 # (both relative to /out, laid out like .env.example; run.sh passes the names)
 # Nothing here is a real credential; run.sh deletes it all afterwards.
@@ -54,7 +54,7 @@ persist-key
 persist-tun
 remote-cert-tls server
 verb 3
-# Same advice as the README: ignore the routes the server pushes,
+# Same advice as docs/setup.md: ignore the routes the server pushes,
 # send only the VPN subnet through the tunnel.
 route-nopull
 route ${E2E_VPN_NET}.0 255.255.255.0 vpn_gateway
