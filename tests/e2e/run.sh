@@ -280,7 +280,7 @@ fi
 
 # --- PROXY_BIND=0.0.0.0 brings the old behaviour back ----------------------------
 
-# Same as the README: change .env, then `docker compose up -d` for the whole
+# Same as docs/troubleshooting.md: change .env, then `docker compose up -d` for the whole
 # project. (Naming only `proxy` can make Compose recreate netns without
 # recreating openvpn and tunnel, which strands them in the old network.)
 write_env "PROXY_BIND=0.0.0.0"
