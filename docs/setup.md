@@ -139,4 +139,4 @@ export https_proxy=http://127.0.0.1:2080
 - 斷線偵測：SSH 每 10 秒確認一次遠端還在，30 秒沒回應就斷開重連（`ServerAliveInterval 10`、`ServerAliveCountMax 3`）。autossh 不另外占用監控埠（`-M 0`）。
 - 重試：連不上時 autossh 會一直重試，連第一次也一樣（`AUTOSSH_GATETIME=0`）。每次連線最多等 10 秒（`ConnectTimeout 10`），兩次重試最多隔 30 秒（`AUTOSSH_POLL=30`）。
 - 所有服務都設了 `restart: always`，開機或當掉之後 Docker 會自動重啟。
-- 固定的版本：Alpine 3.24.3（OpenVPN、autossh 都從這版安裝）、Python 3.12.16、pproxy 2.7.9。Dependabot 每週檢查有沒有新版，有的話會開 PR。
+- 固定的版本：Alpine 3.24.3（OpenVPN、autossh 都從這版安裝）、Python 3.12.16、pproxy 2.7.9。更新由人工進行，改完跑 `tests/e2e/run.sh`。Python 先停在 3.12：pproxy 2.7.9（2024 年的最新版）在 Python 3.14 以上會因為 `There is no current event loop` 當掉。

@@ -30,7 +30,7 @@ GitHub Actions 在每次 push 和 PR 都會跑這個測試，另外還會重啟 
 ├── vpn/Dockerfile       OpenVPN 映像檔（netns 也用它）
 ├── proxy/               pproxy 映像檔，版本在 requirements.txt
 ├── tunnel/Dockerfile    autossh 映像檔
-├── .github/             CI 和 Dependabot 設定
+├── .github/             CI 設定
 ├── tests/e2e/           不需要真的 VPN 的端到端測試
 ├── docs/                文件；images/ 是 README 的流程圖，原始 HTML 在 images/src/
 ├── keys/                放 SSH 金鑰，不進 git

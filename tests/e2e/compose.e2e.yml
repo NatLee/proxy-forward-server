@@ -2,7 +2,7 @@
 # makes the test certificates, and renames the containers so the test never
 # touches a real deployment on the same machine. Both test services build from
 # vpn/Dockerfile, so they run on the same pinned Alpine as the project and
-# Dependabot keeps them up to date together.
+# are updated together with it.
 # E2E_WORK (the scratch folder) and the other E2E_* values come from run.sh.
 # Paths are relative to the repo root (run.sh passes --project-directory).
 x-server-dir: &server_dir /srv/server
